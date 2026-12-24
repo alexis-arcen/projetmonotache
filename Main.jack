@@ -1,0 +1,33 @@
+class Main {
+    function void main() {
+		var Level level1;
+		var Map map;
+		var Character character;
+		var Timer timer;
+
+		let map = Map.new();
+		let timer = Timer.new(22, 28, 32767);
+
+		do map.setWallRow(0, 32767, 16383);
+        do map.setWallRow(1, 2184, 320);
+        do map.setWallRow(2, 27582, 14205);
+        do map.setWallRow(3, 10, 17);
+        do map.setWallRow(4, 28394, 14205);
+        do map.setWallRow(5, 2688, 1041);
+        do map.setWallRow(6, 27630, 15733);
+        do map.setWallRow(7, 8842, 5396);
+        do map.setWallRow(8, 28410, 5597);
+        do map.setWallRow(9, 2698, 81);
+        do map.setWallRow(10, 27370, 7645);
+        do map.setWallRow(11, 128, 5377);
+        do map.setWallRow(12, 12027, 13789);
+        do map.setWallRow(13, 8832, 81);
+        do map.setWallRow(14, 32767, 16383);
+		do map.setBox(1, 1, 7);
+
+		let level1 = Level.new(map, 29, 13, 1, 1);
+        do level1.run();
+
+        return;
+    }
+}

@@ -1,0 +1,75 @@
+class Map {
+    field Matrix texture;
+
+    constructor Map new() {
+        let texture = Matrix.new(32, 16);
+        return this;
+    }
+
+    method Matrix getTexture () { return texture; }
+
+    method void clear() {
+        do texture.blank();
+        return;
+    }
+
+    method void displayMap() {
+        var int i, j, id;
+        let i = 0;
+        while (i < 32) {
+            let j = 0;
+            while (j < 16) {
+                let id = texture.get(i, j);
+                do Block.spawn(id, i * 16, j * 16);
+                let j = j + 1;
+            }
+            let i = i + 1;
+        }
+        return;
+    }
+
+    method void setBox(int x, int y, int id) {
+        do texture.set(x, y, id);
+        return;
+    }
+
+    method void setLine(int x1, int x2, int y, int id) {
+        while (x1 < x2) {
+            do texture.set(x1, y, id);
+            let x1 = x1 + 1;
+        }
+        return;
+    }
+
+    method void setColumn(int x, int y1, int y2, int id) {
+        while (y1 < (y2 + 1)) {
+            do texture.set(x, y1, id);
+            let y1 = y1 + 1;
+        }
+        return;
+    }
+
+    method void setRectangle(int x1, int y1, int x2, int y2, int id) {
+        var int j;
+
+        while (x1 < (x2 + 1)) {
+            let j = y1; 
+            while (j < (y2 + 1)) {
+                do texture.set(x1, j, id);
+                let j = j + 1;
+            }
+            let x1 = x1 + 1;
+        }
+        return;
+    }
+
+    method void setWallRow(int y, int left15, int right14) {
+        do texture.set(0, y, 8);
+        do texture.set(30, y, 8);
+        do texture.setRowBits(1, y, left15, 15, 8);
+        do texture.setRowBits(16, y, right14, 14, 8);
+        return;
+    }
+
+}
+

@@ -1,0 +1,83 @@
+class Block {	
+
+	function void stair(int x, int y) {
+    	var int memAddress;
+		let memAddress = 16384 + ((y * 32) + (x / 16));
+		do Memory.poke(memAddress, -30719);
+		do Memory.poke(memAddress +32, 32748);
+		do Memory.poke(memAddress +64, 31938);
+		do Memory.poke(memAddress +96, 20478);
+		do Memory.poke(memAddress +128, -12513);
+		do Memory.poke(memAddress +160, 19454);
+		do Memory.poke(memAddress +192, 18930);
+		do Memory.poke(memAddress +224, 18942);
+		do Memory.poke(memAddress +256, 18814);
+		do Memory.poke(memAddress +288, 18750);
+		do Memory.poke(memAddress +320, -14034);
+		do Memory.poke(memAddress +352, 22822);
+		do Memory.poke(memAddress +384, 18727);
+		do Memory.poke(memAddress +416, 31014);
+		do Memory.poke(memAddress +448, 32766);
+		do Memory.poke(memAddress +480, -31727);
+		return;
+	}
+
+	function void wall(int x, int y) {
+    	var int memAddress;
+		let memAddress = 16384 + ((y * 32) + (x / 16));
+       	do Memory.poke(memAddress + 0, 32447);
+        do Memory.poke(memAddress + 32, 29401);
+        do Memory.poke(memAddress + 64, 31485);
+        do Memory.poke(memAddress + 96, 32511);
+        do Memory.poke(memAddress + 128, 15999);
+        do Memory.poke(memAddress + 160, 0);
+        do Memory.poke(memAddress + 192, -1033);
+        do Memory.poke(memAddress + 224, -13417);
+        do Memory.poke(memAddress + 256, -5129);
+        do Memory.poke(memAddress + 288, -1549);
+        do Memory.poke(memAddress + 320, 0);
+        do Memory.poke(memAddress + 352, -4163);
+        do Memory.poke(memAddress + 384, -21323);
+        do Memory.poke(memAddress + 416, -4163);
+        do Memory.poke(memAddress + 448, -6244);
+        do Memory.poke(memAddress + 480, 0);
+        return;
+    }
+
+	function void hero(int x, int y) {
+    	var int memAddress;
+		let memAddress = 16384 + ((y * 32) + (x / 16));
+		do Memory.poke(memAddress + 0, 1008);
+        do Memory.poke(memAddress + 32, 2044);
+        do Memory.poke(memAddress + 64, 20454);
+        do Memory.poke(memAddress + 96, 20466);
+        do Memory.poke(memAddress + 128, 19888);
+        do Memory.poke(memAddress + 160, 23128);
+        do Memory.poke(memAddress + 192, 18448);
+        do Memory.poke(memAddress + 224, 18400);
+        do Memory.poke(memAddress + 256, -6433);
+        do Memory.poke(memAddress + 288, 32731);
+        do Memory.poke(memAddress + 320, 17745);
+        do Memory.poke(memAddress + 352, 2011);
+        do Memory.poke(memAddress + 384, 4078);
+        do Memory.poke(memAddress + 416, 3812);
+        do Memory.poke(memAddress + 448, 1728);
+        do Memory.poke(memAddress + 480, 3808);
+		return;
+	}
+
+	function void blank(int x, int y) {
+		do Screen.setColor(false);
+		do Screen.drawRectangle(x, y, x + 15, y + 15);
+		return;
+	}
+  
+	function void spawn(int id, int x, int y) {
+		if (id = 0) { do Block.blank(x, y); }
+		if (id = 7) { do Block.stair(x, y); } 
+		if (id = 8) { do Block.wall(x, y); } 
+		if (id = 9) { do Block.hero(x, y); } 
+		return;
+	}
+  
+}

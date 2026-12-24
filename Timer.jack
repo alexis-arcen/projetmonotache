@@ -1,0 +1,36 @@
+class Timer {
+    field int i, j, time;
+
+    constructor Timer new(int Ai, int Aj, int Atime) {
+        let i = Ai;
+        let j = Aj;
+        let time = Atime;
+        return this;
+    }
+
+    method void increment(int n) {
+        let time = time + n;
+        return;
+    }
+
+    method void decrement(int n) { 
+        let time = time - n;
+        if (time < 0) { let time = 0; }
+        return;
+    }
+
+    method int get() { return time; }
+
+    method void draw() {
+        do Output.moveCursor(i, j);
+
+        if (time < 10000) { do Output.printChar(48); }
+        if (time < 1000)  { do Output.printChar(48); }
+        if (time < 100)   { do Output.printChar(48); }
+        if (time < 10)    { do Output.printChar(48); }
+
+        do Output.printInt(time);
+        return;
+    }
+
+}

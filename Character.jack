@@ -1,0 +1,69 @@
+class Character {
+    field int posX, posY;
+
+    constructor Character new(int AposX, int AposY) {
+        let posX = AposX;
+        let posY = AposY;
+        return this;
+    }    
+
+    method int getX() {
+        return posX;
+    }
+
+    method int getY() {
+        return posY;
+    }
+
+    method void spawn() {
+		do Block.hero(posX * 16, posY * 16);
+    	return;
+  	}
+
+    method void moveRight(Map map) {
+        var Matrix m;
+        let m = map.getTexture();
+
+        if (~(m.get(posX + 1, posY) = 8)) {
+            do Block.blank(posX * 16, posY * 16);
+            let posX = posX + 1;
+        }
+        return;
+    }
+
+    method void moveLeft(Map map) {
+        var Matrix m;
+
+        let m = map.getTexture();
+
+        if (~(m.get(posX - 1, posY) = 8)) {
+            do Block.blank(posX * 16, posY * 16);
+            let posX = posX - 1;
+        }
+        return;
+    }
+
+    method void moveUp(Map map) {
+        var Matrix m;
+
+        let m = map.getTexture();
+
+        if (~(m.get(posX, posY - 1) = 8)) {
+            do Block.blank(posX * 16, posY * 16);
+            let posY = posY - 1;
+        }
+        return;
+    }
+
+    method void moveDown(Map map) {
+        var Matrix m;
+
+        let m = map.getTexture();
+
+        if (~(m.get(posX, posY + 1) = 8)) {
+            do Block.blank(posX * 16, posY * 16);
+            let posY = posY + 1;
+        }
+        return;
+    }
+}

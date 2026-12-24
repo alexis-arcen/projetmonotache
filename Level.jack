@@ -1,0 +1,41 @@
+class Level {
+  field Map map;
+  field Character character;
+  field int startX, startY, endX, endY;
+
+  constructor Level new(Map m, int sX, int sY, int eX, int eY) {
+    let map = m;
+    let character = Character.new(sX, sY);
+    let startX = sX;
+    let startY = sY;
+    let endX = eX;
+    let endY = eY;
+    return this;
+  }
+
+  method void run() {
+    var int key, lastKey;
+    do map.displayMap();
+
+    while (true) {
+
+			do character.spawn();
+			let key = Keyboard.keyPressed();
+
+			if ((key = 0) & (~(lastKey = 0))) {
+				if (lastKey = 122) { do character.moveUp(map); }    
+				if (lastKey = 113) { do character.moveLeft(map); }  
+				if (lastKey = 115) { do character.moveDown(map); }  
+				if (lastKey = 100) { do character.moveRight(map); } 
+			}
+			let lastKey = key;
+			do Sys.wait(20);
+
+      if ((character.getX() = endX) & (character.getY() = endY)) {
+        return;
+      }
+    }
+    return;
+  }
+
+}

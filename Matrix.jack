@@ -1,0 +1,51 @@
+class Matrix {
+    field int line;
+    field int column;
+    field int size;
+    field Array tab;
+
+    constructor Matrix new (int l, int c) {
+        let line = l;
+        let column = c;
+        let size = l * c;
+        let tab = Array.new(size);
+        do blank();
+        return this;
+    }
+
+    method void blank() {
+        var int i;
+        let i = 0;
+        while (i < size) {
+            let tab[i] = 0;
+            let i = i + 1;
+        }
+        return;
+    }
+
+    method void set(int i, int j, int value) {
+        let tab[(i * column) + j] = value;
+        return;
+    }
+
+    method int get(int i, int j) { return tab[(i * column) + j]; }
+
+    method int getAt(int idx) { return tab[idx]; }
+
+    method void setRowBits(int xStart, int y, int bits, int count, int value) {
+        var int i, mask, idx;
+        let i = 0;
+        let mask = 1;
+        let idx = (xStart * column) + y;
+        while (i < count) {
+            if (~((bits & mask) = 0)) {
+                let tab[idx] = value;
+            }
+            let mask = mask + mask;
+            let idx = idx + column;
+            let i = i + 1;
+        }
+        return;
+    }
+
+}
